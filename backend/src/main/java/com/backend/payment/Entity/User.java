@@ -1,10 +1,12 @@
 package com.backend.payment.Entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.backend.payment.dto.UserDTO;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -35,7 +37,9 @@ public class User {
     private Bank bankName; 
     @Pattern(regexp = "^[0-9]{9,18}$",message = "Account Number should be numeric and of length between 9 and 18 digits")
     private String accountNumber;
-    private Long balance;
+    
+    @Column(precision = 19 , scale = 4, nullable = false)
+    private BigDecimal balance;
     private LocalDateTime createdAt;
 
     public UserDTO toDTO(){

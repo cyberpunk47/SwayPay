@@ -1,10 +1,12 @@
 package com.backend.payment.Entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import com.backend.payment.dto.AdminViewLedgerDTO;
 import com.backend.payment.dto.LedgerDTO;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -31,7 +33,8 @@ public class Ledger {
     @ManyToOne
     private User account;
 
-    private Long amount;
+    @Column(precision = 19 , scale = 4)
+    private BigDecimal amount;
 
     private LocalDateTime createdAt;
 

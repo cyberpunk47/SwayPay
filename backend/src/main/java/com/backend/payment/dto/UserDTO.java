@@ -1,5 +1,6 @@
 package com.backend.payment.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -23,7 +24,7 @@ public class UserDTO {
     private UserType userType;
     private Bank bankName; 
     private String accountNumber;
-    private Long balance;
+    private BigDecimal balance;
     private LocalDateTime createdAt;
 
 

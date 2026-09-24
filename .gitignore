@@ -1,0 +1,27 @@
+# --- build output ---
+backend/target/
+frontend/dist/
+frontend/dist-ssr/
+
+# --- dependencies ---
+node_modules/
+
+# --- editor / OS ---
+.vscode/
+.idea/
+*.iml
+.DS_Store
+
+# --- logs & local scratch ---
+*.log
+*.local
+*.bak
+*.bak[0-9]
+
+# --- secrets ---
+# application.properties currently holds the DB password and JWT secret in plain
+# text. Until those move to environment variables, do NOT let a local override
+# with real credentials get committed.
+**/application-local.properties
+.env
+.env.*

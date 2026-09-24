@@ -188,3 +188,4 @@ Flow of the Application
 9. Update Redis: idempotency:uuid-xyz = final response JSON (status: SUCCESS, txn_id, etc.)
 
 10. Return 200 OK to client with transaction details.
+

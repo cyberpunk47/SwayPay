@@ -1,6 +1,6 @@
 package com.backend.payment.Entity;
 
-import java.math.BigInteger;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -28,9 +28,12 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private UUID txnId;
+    
     @Column(unique = true)
     private String idempotencyKey;
-    private Long amount;
+
+    @Column(precision = 19 , scale = 2)
+    private BigDecimal amount;
     
     // Many to One ---- As Many transaction Can occur from same user 
     @ManyToOne
@@ -44,15 +47,23 @@ public class Transaction {
     @Enumerated(EnumType.STRING)
     private TransactionStatus transactionStatus;
 
+    private String failureReason;
+    private LocalDateTime completedAt;
+
+
     public TransactionDTO toDTO(){
         return new TransactionDTO(
             this.id,
             this.txnId,
             this.idempotencyKey,
             this.amount,
-            this.fromAccount,
-            this.toAccount,
+            this.fromAccount != null ? this.fromAccount.getId() : null,   // null only on a FAILED row whose account did not exist
+            this.fromAccount != null ? this.fromAccount.getName() : null,
+            this.toAccount != null ? this.toAccount.getId() : null,
+            this.toAccount != null ? this.toAccount.getName() : null,
             this.createdAt,
-            this.transactionStatus);
+            this.transactionStatus,
+            this.failureReason,
+            this.completedAt);
     }
 }

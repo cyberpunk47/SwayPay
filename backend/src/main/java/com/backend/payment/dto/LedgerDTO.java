@@ -1,11 +1,13 @@
 package com.backend.payment.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 import com.backend.payment.Entity.EntryType;
 import com.backend.payment.Entity.Ledger;
 
+import jakarta.persistence.Column;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +19,7 @@ public class LedgerDTO {
     private Long id;
     private UUID transactionId;
     private UUID accountId;
-    private Long amount;
+    private BigDecimal amount;
     private LocalDateTime createdAt;
     private EntryType entryType;
 

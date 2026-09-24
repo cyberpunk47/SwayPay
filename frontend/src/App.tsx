@@ -7,12 +7,24 @@ import DashboardRedirect from './Components/DashboardRedirect';
 
 import AdminDashboardLayout from './Layouts/AdminDashboardLayout';
 import AdminDashboard from './Pages/Admin/AdminDashboard';
+import AdminPayments from './Pages/Admin/Payments';
+import AdminTransactions from './Pages/Admin/Transactions';
+import AdminLedger from './Pages/Admin/Ledger';
+import AdminReconciliation from './Pages/Admin/Reconciliation';
+import AdminProfile from './Pages/Admin/Profile';
 
 import MerchantDashboardLayout from './Layouts/MerchantDashboardLayout';
 import MerchantDashboard from './Pages/Merchant/MerchantDashboard';
+import MerchantPayments from './Pages/Merchant/Payments';
+import MerchantTransactions from './Pages/Merchant/Transactions';
+import MerchantInvoices from './Pages/Merchant/Invoices';
+import MerchantProfile from './Pages/Merchant/Profile';
 
 import IndividualDashboardLayout from './Layouts/IndividualDashboardLayout';
 import IndividualDashboard from './Pages/Individual/IndividualDashboard';
+import IndividualPayments from './Pages/Individual/Payments';
+import IndividualTransactions from './Pages/Individual/Transactions';
+import IndividualProfile from './Pages/Individual/Profile';
 
 const App = () => {
   return (
@@ -32,11 +44,11 @@ const App = () => {
         <Route path="/admin" element={<AdminDashboardLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="payments" element={<AdminDashboard />} />
-          <Route path="transactions" element={<AdminDashboard />} />
-          <Route path="ledger" element={<AdminDashboard />} />
-          <Route path="reconciliation" element={<AdminDashboard />} />
-          <Route path="profile" element={<AdminDashboard />} />
+          <Route path="payments" element={<AdminPayments />} />
+          <Route path="transactions" element={<AdminTransactions />} />
+          <Route path="ledger" element={<AdminLedger />} />
+          <Route path="reconciliation" element={<AdminReconciliation />} />
+          <Route path="profile" element={<AdminProfile />} />
         </Route>
       </Route>
 
@@ -45,10 +57,10 @@ const App = () => {
         <Route path="/merchant" element={<MerchantDashboardLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<MerchantDashboard />} />
-          <Route path="payments" element={<MerchantDashboard />} />
-          <Route path="transactions" element={<MerchantDashboard />} />
-          <Route path="invoices" element={<MerchantDashboard />} />
-          <Route path="profile" element={<MerchantDashboard />} />
+          <Route path="payments" element={<MerchantPayments />} />
+          <Route path="transactions" element={<MerchantTransactions />} />
+          <Route path="invoices" element={<MerchantInvoices />} />
+          <Route path="profile" element={<MerchantProfile />} />
         </Route>
       </Route>
 
@@ -57,9 +69,9 @@ const App = () => {
         <Route path="/individual" element={<IndividualDashboardLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<IndividualDashboard />} />
-          <Route path="payments" element={<IndividualDashboard />} />
-          <Route path="transactions" element={<IndividualDashboard />} />
-          <Route path="profile" element={<IndividualDashboard />} />
+          <Route path="payments" element={<IndividualPayments />} />
+          <Route path="transactions" element={<IndividualTransactions />} />
+          <Route path="profile" element={<IndividualProfile />} />
         </Route>
       </Route>
 
